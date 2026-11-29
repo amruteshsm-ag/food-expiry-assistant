@@ -1,20 +1,23 @@
-import { useEffect, useState } from "react";
-import { getHealth } from "./services/api";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Dashboard from "./pages/Dashboard";
+import FoodInventory from "./pages/FoodInventory";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
 
 function App() {
-  const [message, setMessage] = useState("Checking server...");
-
-  useEffect(() => {
-    getHealth()
-      .then((data) => setMessage(data.message))
-      .catch(() => setMessage("Could not reach the server"));
-  }, []);
-
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>Food Expiry Prioritization Assistant</h1>
-      <p>Server status: {message}</p>
-    </div>
+    <BrowserRouter>
+      <Navbar />
+      <main className="page">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/inventory" element={<FoodInventory />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   );
 }
 

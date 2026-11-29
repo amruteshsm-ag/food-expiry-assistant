@@ -5,6 +5,7 @@ import {
   URGENCY_LABELS,
   ACTION_LABELS,
 } from "../utils/format";
+import { getFoodIcon } from "../utils/foodIcon";
 
 function FoodCard({ item }) {
   const { ranking } = item;
@@ -16,7 +17,12 @@ function FoodCard({ item }) {
   return (
     <article className={`food-card food-card-${urgencyClass}`}>
       <div className="food-card-header">
-        <h2 className="food-card-title">{item.name}</h2>
+        <div className="food-card-heading">
+          <span className="food-card-icon" aria-hidden="true">
+            {getFoodIcon(item)}
+          </span>
+          <h2 className="food-card-title">{item.name}</h2>
+        </div>
         <span className={`badge badge-${urgencyClass}`}>
           {URGENCY_LABELS[ranking.urgency]}
         </span>

@@ -86,3 +86,21 @@
 .food-card-warnings li + li {
   margin-top: 0.3rem;
 }
+.food-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.food-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.8rem;
+  height: 2.8rem;
+  background: var(--bg);
+  border-radius: 50%;
+  font-size: 1.6rem;
+  line-height: 1;
+}

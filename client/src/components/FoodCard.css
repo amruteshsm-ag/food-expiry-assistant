@@ -1,0 +1,88 @@
+.food-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.food-card p,
+.food-card ul {
+  margin: 0;
+}
+
+.food-card-use-today { border-left-color: #c62828; }
+.food-card-use-soon { border-left-color: #ef6c00; }
+.food-card-safe { border-left-color: #2e7d32; }
+.food-card-discard { border-left-color: #2b2f36; }
+
+.food-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.food-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.food-card-meta,
+.food-card-reason,
+.food-card-notes {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-use-today { background: #fde7e7; color: #8e1b1b; border-color: #e57373; }
+.badge-use-soon { background: #fff0d9; color: #7a4100; border-color: #f0a24b; }
+.badge-safe { background: #e3f4e4; color: #1b5e20; border-color: #81c784; }
+.badge-discard { background: #2b2f36; color: #ffffff; }
+.badge-action { background: #e8f0fe; color: #1a3d8f; border-color: #9db8f2; }
+
+.food-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.food-card-tags li {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.food-card-warnings {
+  padding: 0.5rem 0.7rem;
+  list-style: none;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  color: #5d4300;
+  font-size: 0.9rem;
+}
+
+.food-card-warnings li + li {
+  margin-top: 0.3rem;
+}

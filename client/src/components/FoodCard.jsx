@@ -1,0 +1,79 @@
+import "./FoodCard.css";
+import {
+  formatDate,
+  daysLeftText,
+  URGENCY_LABELS,
+  ACTION_LABELS,
+} from "../utils/format";
+
+function FoodCard({ item }) {
+  const { ranking } = item;
+  const urgencyClass = ranking.urgency.toLowerCase().replace(/_/g, "-");
+
+  // A "Discard" action would only repeat the urgency badge, so it is not shown twice.
+  const showAction = ranking.action && ranking.action !== "DISCARD";
+
+  return (
+    <article className={`food-card food-card-${urgencyClass}`}>
+      <div className="food-card-header">
+        <h2 className="food-card-title">{item.name}</h2>
+        <span className={`badge badge-${urgencyClass}`}>
+          {URGENCY_LABELS[ranking.urgency]}
+        </span>
+      </div>
+
+      <p className="food-card-meta">
+        {item.category} · {item.quantity} {item.unit}
+      </p>
+
+      <p>
+        <strong>{daysLeftText(ranking.daysLeft)}</strong>{" "}
+        <span className="food-card-meta">
+          (date on pack: {formatDate(item.expiry_date)})
+        </span>
+      </p>
+
+      <p className="food-card-reason">{ranking.reason}</p>
+
+      {ranking.safetyStatus === "WITHIN_LIMIT" && (
+        <p className="food-card-reason">{ranking.safetyReason}</p>
+      )}
+
+      {showAction && (
+        <p>
+          Suggested:{" "}
+          <span className="badge badge-action">
+            {ACTION_LABELS[ranking.action]}
+          </span>
+        </p>
+      )}
+
+      <ul className="food-card-tags">
+        <li>{item.storage}</li>
+        <li>{item.package_status}</li>
+        {ranking.eligibleForDonation && <li>Eligible for donation</li>}
+      </ul>
+
+      {ranking.warnings.length > 0 && (
+        <ul className="food-card-warnings">
+          {ranking.warnings.map((warning, index) => (
+            <li key={index}>
+              <span aria-hidden="true">⚠ </span>
+              {warning}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {ranking.notes.length > 0 && (
+        <div className="food-card-notes">
+          {ranking.notes.map((note, index) => (
+            <p key={index}>{note}</p>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default FoodCard;

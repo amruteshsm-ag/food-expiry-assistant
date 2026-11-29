@@ -15,10 +15,12 @@ async function createItem(data) {
 }
 
 /** Returns all food items, the ones expiring soonest first. */
+/** Returns the food items that still have some quantity left, soonest expiry first. */
 async function getAllItems() {
   const { data, error } = await supabase
     .from(TABLE)
     .select("*")
+    .gt("quantity", 0)
     .order("expiry_date", { ascending: true })
     .order("created_at", { ascending: true });
 

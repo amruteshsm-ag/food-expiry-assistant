@@ -12,6 +12,16 @@ function withRanking(item, rules, today) {
   return { ...item, ranking: rankItem(item, rules, today) };
 }
 
+function sendInvalidId(res) {
+  return res
+    .status(400)
+    .json({ status: "error", message: "Item id is not valid." });
+}
+
+function sendNotFound(res) {
+  return res.status(404).json({ status: "error", message: "Item not found." });
+}
+
 // GET /api/items
 async function getItems(req, res) {
   try {
@@ -40,26 +50,14 @@ async function getItems(req, res) {
 async function getItem(req, res) {
   try {
     const { id } = req.params;
-
-    if (!UUID_PATTERN.test(id)) {
-      return res
-        .status(400)
-        .json({ status: "error", message: "Item id is not valid." });
-    }
+    if (!UUID_PATTERN.test(id)) return sendInvalidId(res);
 
     const item = await itemModel.getItemById(id);
-    if (!item) {
-      return res
-        .status(404)
-        .json({ status: "error", message: "Item not found." });
-    }
+    if (!item) return sendNotFound(res);
 
     const rules = await ruleModel.getAllRules();
-    return res.json({
-      status: "ok",
-      today: getToday(),
-      item: withRanking(item, rules, getToday()),
-    });
+    const today = getToday();
+    return res.json({ status: "ok", today, item: withRanking(item, rules, today) });
   } catch (err) {
     console.error("Get item failed:", err.message);
     return res
@@ -89,4 +87,50 @@ async function createItem(req, res) {
   }
 }
 
-module.exports = { getItems, getItem, createItem };
+// PUT /api/items/:id  (send all fields, the same as when creating)
+async function updateItem(req, res) {
+  try {
+    const { id } = req.params;
+    if (!UUID_PATTERN.test(id)) return sendInvalidId(res);
+
+    const today = getToday();
+    const { isValid, errors, data } = validateItemInput(req.body, today);
+
+    if (!isValid) {
+      return res
+        .status(400)
+        .json({ status: "error", message: "Validation failed.", errors });
+    }
+
+    const item = await itemModel.updateItem(id, data);
+    if (!item) return sendNotFound(res);
+
+    const rules = await ruleModel.getAllRules();
+    return res.json({ status: "ok", today, item: withRanking(item, rules, today) });
+  } catch (err) {
+    console.error("Update item failed:", err.message);
+    return res
+      .status(500)
+      .json({ status: "error", message: "Could not update the item." });
+  }
+}
+
+// DELETE /api/items/:id
+async function deleteItem(req, res) {
+  try {
+    const { id } = req.params;
+    if (!UUID_PATTERN.test(id)) return sendInvalidId(res);
+
+    const deleted = await itemModel.deleteItem(id);
+    if (!deleted) return sendNotFound(res);
+
+    return res.json({ status: "ok", message: "Item deleted.", id: deleted.id });
+  } catch (err) {
+    console.error("Delete item failed:", err.message);
+    return res
+      .status(500)
+      .json({ status: "error", message: "Could not delete the item." });
+  }
+}
+
+module.exports = { getItems, getItem, createItem, updateItem, deleteItem };

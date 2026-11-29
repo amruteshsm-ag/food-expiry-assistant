@@ -38,4 +38,30 @@ async function getItemById(id) {
   return data;
 }
 
-module.exports = { createItem, getAllItems, getItemById };
+/** Updates one food item and returns the updated row, or null when the id does not exist. */
+async function updateItem(id, data) {
+  const { data: row, error } = await supabase
+    .from(TABLE)
+    .update(data)
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return row;
+}
+
+/** Deletes one food item and returns the deleted row, or null when the id does not exist. */
+async function deleteItem(id) {
+  const { data: row, error } = await supabase
+    .from(TABLE)
+    .delete()
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+
+  if (error) throw error;
+  return row;
+}
+
+module.exports = { createItem, getAllItems, getItemById, updateItem, deleteItem };

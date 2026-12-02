@@ -30,10 +30,42 @@ async function request(path, options) {
   return data;
 }
 
+/** Builds the options for a request that sends JSON. */
+function jsonOptions(method, body) {
+  return {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  };
+}
+
 export function getHealth() {
   return request("/health");
 }
 
 export function getItems() {
   return request("/items");
+}
+
+export function getRules() {
+  return request("/rules");
+}
+
+export function createItem(item) {
+  return request("/items", jsonOptions("POST", item));
+}
+
+export function updateItem(id, item) {
+  return request(`/items/${encodeURIComponent(id)}`, jsonOptions("PUT", item));
+}
+
+export function deleteItem(id) {
+  return request(`/items/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+export function recordEvent(id, event) {
+  return request(
+    `/items/${encodeURIComponent(id)}/events`,
+    jsonOptions("POST", event)
+  );
 }

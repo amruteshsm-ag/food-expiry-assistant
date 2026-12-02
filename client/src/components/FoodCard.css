@@ -104,3 +104,15 @@
   font-size: 1.6rem;
   line-height: 1;
 }
+.food-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.button.button-small {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.9rem;
+}

@@ -7,7 +7,7 @@ import {
 } from "../utils/format";
 import { getFoodIcon } from "../utils/foodIcon";
 
-function FoodCard({ item }) {
+function FoodCard({ item, onEdit }) {
   const { ranking } = item;
   const urgencyClass = ranking.urgency.toLowerCase().replace(/_/g, "-");
 
@@ -76,6 +76,19 @@ function FoodCard({ item }) {
           {ranking.notes.map((note, index) => (
             <p key={index}>{note}</p>
           ))}
+        </div>
+      )}
+
+      {onEdit && (
+        <div className="food-card-actions">
+          <button
+            type="button"
+            className="button button-secondary button-small"
+            onClick={() => onEdit(item)}
+            aria-label={`Edit ${item.name}`}
+          >
+            Edit
+          </button>
         </div>
       )}
     </article>

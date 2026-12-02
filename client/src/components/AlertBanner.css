@@ -1,0 +1,40 @@
+.alert-banner {
+  border-bottom: 1px solid transparent;
+}
+
+.alert-banner-urgent {
+  background: #fdecea;
+  border-bottom-color: #f5b5ae;
+  color: #7a1c14;
+}
+
+.alert-banner-warning {
+  background: #fff8e1;
+  border-bottom-color: #ffe082;
+  color: #5d4300;
+}
+
+.alert-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+}
+
+.alert-banner-text {
+  margin: 0;
+}
+
+.alert-banner a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.alert-banner a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

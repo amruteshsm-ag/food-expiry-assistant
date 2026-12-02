@@ -69,3 +69,8 @@ export function recordEvent(id, event) {
     jsonOptions("POST", event)
   );
 }
+
+export function getDashboard(days) {
+  const query = days ? `?days=${encodeURIComponent(days)}` : "";
+  return request(`/dashboard${query}`);
+}

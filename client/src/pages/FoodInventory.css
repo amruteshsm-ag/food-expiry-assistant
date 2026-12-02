@@ -68,3 +68,6 @@
   border-color: #81c784;
   color: #1b5e20;
 }
+.form-slot {
+  scroll-margin-top: 5rem;
+}

@@ -7,12 +7,13 @@ import {
 } from "../utils/format";
 import { getFoodIcon } from "../utils/foodIcon";
 
-function FoodCard({ item, onEdit }) {
+function FoodCard({ item, onEdit, onRecord, onDelete }) {
   const { ranking } = item;
   const urgencyClass = ranking.urgency.toLowerCase().replace(/_/g, "-");
 
   // A "Discard" action would only repeat the urgency badge, so it is not shown twice.
   const showAction = ranking.action && ranking.action !== "DISCARD";
+  const hasButtons = onRecord || onEdit || onDelete;
 
   return (
     <article className={`food-card food-card-${urgencyClass}`}>
@@ -79,16 +80,38 @@ function FoodCard({ item, onEdit }) {
         </div>
       )}
 
-      {onEdit && (
+      {hasButtons && (
         <div className="food-card-actions">
-          <button
-            type="button"
-            className="button button-secondary button-small"
-            onClick={() => onEdit(item)}
-            aria-label={`Edit ${item.name}`}
-          >
-            Edit
-          </button>
+          {onRecord && (
+            <button
+              type="button"
+              className="button button-secondary button-small"
+              onClick={() => onRecord(item)}
+              aria-label={`Record use of ${item.name}`}
+            >
+              Record use
+            </button>
+          )}
+          {onEdit && (
+            <button
+              type="button"
+              className="button button-secondary button-small"
+              onClick={() => onEdit(item)}
+              aria-label={`Edit ${item.name}`}
+            >
+              Edit
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              className="button button-danger button-small"
+              onClick={() => onDelete(item)}
+              aria-label={`Delete ${item.name}`}
+            >
+              Delete
+            </button>
+          )}
         </div>
       )}
     </article>

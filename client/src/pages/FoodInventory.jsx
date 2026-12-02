@@ -4,11 +4,32 @@ import { formatDate } from "../utils/format";
 import FoodCard from "../components/FoodCard";
 import FoodForm from "../components/FoodForm";
 import EventForm from "../components/EventForm";
+import FilterBar from "../components/FilterBar";
 import "./FoodInventory.css";
 
 const LOADING_STATE = { status: "loading", items: [], today: "", message: "" };
 
 const EVENT_VERBS = { EATEN: "eaten", DONATED: "donated", WASTED: "wasted" };
+
+/** Compares category names ignoring capital letters and extra spaces. */
+function normalize(text) {
+  return String(text || "").trim().toLowerCase();
+}
+
+/**
+ * The categories for the filter: only the ones that have items.
+ * The selected category always stays in the list, so the dropdown
+ * never shows a choice that is different from what is filtered.
+ */
+function getCategoryOptions(items, selected) {
+  const byKey = new Map();
+  if (selected) byKey.set(normalize(selected), selected);
+  for (const item of items) {
+    const key = normalize(item.category);
+    if (!byKey.has(key)) byKey.set(key, item.category);
+  }
+  return [...byKey.values()].sort((a, b) => a.localeCompare(b));
+}
 
 function FoodInventory() {
   const [state, setState] = useState(LOADING_STATE);
@@ -19,6 +40,8 @@ function FoodInventory() {
   const [notice, setNotice] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const slotRef = useRef(null);
 
   useEffect(() => {
@@ -69,6 +92,11 @@ function FoodInventory() {
     reloadList();
   }
 
+  function clearFilters() {
+    setCategoryFilter("");
+    setStatusFilter("");
+  }
+
   function openForm(mode) {
     setNotice("");
     setActionError("");
@@ -83,6 +111,8 @@ function FoodInventory() {
   function handleSaved(savedItem) {
     const wasEdit = formMode && formMode.type === "edit";
     setFormMode(null);
+    // Show everything again, so the saved item cannot be hidden by a filter.
+    clearFilters();
     setNotice(`${savedItem.name} was ${wasEdit ? "updated" : "added"}.`);
     reloadList();
   }
@@ -122,6 +152,26 @@ function FoodInventory() {
   }
 
   const count = state.items.length;
+  const filtersActive = categoryFilter !== "" || statusFilter !== "";
+
+  const visibleItems = state.items.filter((item) => {
+    const categoryMatches =
+      categoryFilter === "" ||
+      normalize(item.category) === normalize(categoryFilter);
+    const statusMatches =
+      statusFilter === "" || item.ranking.urgency === statusFilter;
+    return categoryMatches && statusMatches;
+  });
+  const visibleCount = visibleItems.length;
+
+  let countText = "No items yet.";
+  if (count > 0) {
+    const noun = count === 1 ? "item" : "items";
+    countText = filtersActive
+      ? `Showing ${visibleCount} of ${count} ${noun}`
+      : `${count} ${noun}`;
+    countText += ` · ranked as of ${formatDate(state.today)}`;
+  }
 
   return (
     <section>
@@ -211,10 +261,8 @@ function FoodInventory() {
           )}
 
           <div className="inventory-toolbar">
-            <p className="item-count">
-              {count === 0
-                ? "No items yet."
-                : `${count} ${count === 1 ? "item" : "items"} · ranked as of ${formatDate(state.today)}`}
+            <p className="item-count" role="status">
+              {countText}
             </p>
             {!formMode && (
               <button
@@ -228,8 +276,28 @@ function FoodInventory() {
           </div>
 
           {count > 0 && (
+            <FilterBar
+              categories={getCategoryOptions(state.items, categoryFilter)}
+              category={categoryFilter}
+              status={statusFilter}
+              onCategoryChange={setCategoryFilter}
+              onStatusChange={setStatusFilter}
+              onClear={clearFilters}
+            />
+          )}
+
+          {count > 0 && visibleCount === 0 && (
+            <div className="message">
+              <p>No items match these filters.</p>
+              <button type="button" className="button" onClick={clearFilters}>
+                Clear filters
+              </button>
+            </div>
+          )}
+
+          {visibleCount > 0 && (
             <ul className="item-grid">
-              {state.items.map((item) => (
+              {visibleItems.map((item) => (
                 <li key={item.id}>
                   <FoodCard
                     item={item}

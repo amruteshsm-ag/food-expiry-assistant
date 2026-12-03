@@ -175,12 +175,12 @@ describe("buildDashboard: events", () => {
     expect(india.events.counts.EATEN).toBe(1);
     expect(utc.events.counts.EATEN).toBe(0);
   });
-
   test("returns empty totals when there are no events", () => {
     expect(build({}).events).toEqual({
       periodDays: 30,
       counts: { EATEN: 0, DONATED: 0, WASTED: 0 },
       totals: [],
+      daily: [],
     });
   });
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getDashboard } from "../services/api";
 import DashboardCard from "../components/DashboardCard";
+import WasteChart from "../components/WasteChart";
 import {
   formatDate,
   daysLeftText,
@@ -35,6 +36,7 @@ function Dashboard() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
+  const [chartUnit, setChartUnit] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -74,6 +76,15 @@ function Dashboard() {
   const totalEvents = events
     ? events.counts.EATEN + events.counts.DONATED + events.counts.WASTED
     : 0;
+
+  // The chart shows one unit at a time. If the chosen unit has no events
+  // in this period, the first unit that has some is used instead.
+  const daily = events ? events.daily : [];
+  const unitNames = daily.map((series) => series.unit);
+  const activeUnit = unitNames.includes(chartUnit)
+    ? chartUnit
+    : unitNames[0] || "";
+  const activeSeries = daily.find((series) => series.unit === activeUnit);
 
   return (
     <section>
@@ -258,6 +269,34 @@ function Dashboard() {
                 Amounts are grouped by unit, so litres and pieces are never
                 added together.
               </p>
+
+              {activeSeries && (
+                <>
+                  <div className="chart-header">
+                    <h3 className="chart-title">Day by day</h3>
+                    {unitNames.length > 1 && (
+                      <div className="period-field">
+                        <label htmlFor="chart-unit">Unit</label>
+                        <select
+                          id="chart-unit"
+                          value={activeUnit}
+                          onChange={(event) => setChartUnit(event.target.value)}
+                        >
+                          {unitNames.map((name) => (
+                            <option key={name} value={name}>
+                              {name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+                  </div>
+                  <WasteChart days={activeSeries.days} unit={activeUnit} />
+                  <p className="stat-hint">
+                    Fewer red bars over time means less food is being wasted.
+                  </p>
+                </>
+              )}
             </>
           )}
         </>

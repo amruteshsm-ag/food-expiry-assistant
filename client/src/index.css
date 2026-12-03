@@ -227,3 +227,45 @@ a:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  border-radius: 8px;
+  color: var(--primary-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* The page is focused by code after a page change, so it needs no outline. */
+.page:focus {
+  outline: none;
+}
+
+/* On phones the top bar wraps onto several lines, so it should not stay stuck at the top. */
+@media (max-width: 600px) {
+  .navbar {
+    position: static;
+  }
+}
+
+/* Touch screens: bigger buttons and links are easier to tap. */
+@media (pointer: coarse) {
+  .button,
+  .theme-toggle,
+  .navbar-links a {
+    min-height: 2.75rem;
+  }
+
+  .navbar-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+}

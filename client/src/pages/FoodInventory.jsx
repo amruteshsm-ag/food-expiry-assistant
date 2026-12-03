@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getItems, getRules, deleteItem } from "../services/api";
 import { formatDate } from "../utils/format";
+import { buildDonationCsv, downloadCsv, getDonationItems } from "../utils/csv";
 import FoodCard from "../components/FoodCard";
 import FoodForm from "../components/FoodForm";
 import EventForm from "../components/EventForm";
@@ -151,7 +152,19 @@ function FoodInventory() {
     }
   }
 
+  function handleExport() {
+    const donationItems = getDonationItems(state.items);
+    if (donationItems.length === 0) return;
+
+    const filename = `donation-list-${state.today}.csv`;
+    downloadCsv(filename, buildDonationCsv(state.items, state.today));
+
+    const noun = donationItems.length === 1 ? "item" : "items";
+    setNotice(`${filename} was downloaded with ${donationItems.length} ${noun}.`);
+  }
+
   const count = state.items.length;
+  const donationCount = getDonationItems(state.items).length;
   const filtersActive = categoryFilter !== "" || statusFilter !== "";
 
   const visibleItems = state.items.filter((item) => {
@@ -264,16 +277,36 @@ function FoodInventory() {
             <p className="item-count" role="status">
               {countText}
             </p>
-            {!formMode && (
-              <button
-                type="button"
-                className="button"
-                onClick={() => openForm({ type: "add" })}
-              >
-                Add food
-              </button>
-            )}
+            <div className="toolbar-actions">
+              {count > 0 && (
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={handleExport}
+                  disabled={donationCount === 0}
+                >
+                  Export donation list ({donationCount})
+                </button>
+              )}
+              {!formMode && (
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => openForm({ type: "add" })}
+                >
+                  Add food
+                </button>
+              )}
+            </div>
           </div>
+
+          {count > 0 && (
+            <p className="export-note">
+              {donationCount === 0
+                ? "No items are eligible for donation right now, so there is nothing to export."
+                : "The donation list includes every item the app's rules mark as eligible, whatever filters are on. Check local law and the food bank's own requirements before donating."}
+            </p>
+          )}
 
           {count > 0 && (
             <FilterBar

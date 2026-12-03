@@ -3,15 +3,15 @@
 }
 
 .alert-banner-urgent {
-  background: #fdecea;
-  border-bottom-color: #f5b5ae;
-  color: #7a1c14;
+  background: var(--danger-bg);
+  border-bottom-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .alert-banner-warning {
-  background: #fff8e1;
-  border-bottom-color: #ffe082;
-  color: #5d4300;
+  background: var(--warning-bg);
+  border-bottom-color: var(--warning-border);
+  color: var(--warning-text);
 }
 
 .alert-banner-inner {

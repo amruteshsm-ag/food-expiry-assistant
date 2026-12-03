@@ -16,10 +16,10 @@
   margin: 0;
 }
 
-.food-card-use-today { border-left-color: #c62828; }
-.food-card-use-soon { border-left-color: #ef6c00; }
-.food-card-safe { border-left-color: #2e7d32; }
-.food-card-discard { border-left-color: #2b2f36; }
+.food-card-use-today { border-left-color: var(--tone-red); }
+.food-card-use-soon { border-left-color: var(--tone-orange); }
+.food-card-safe { border-left-color: var(--tone-green); }
+.food-card-discard { border-left-color: var(--tone-dark); }
 
 .food-card-header {
   display: flex;
@@ -51,11 +51,35 @@
   white-space: nowrap;
 }
 
-.badge-use-today { background: #fde7e7; color: #8e1b1b; border-color: #e57373; }
-.badge-use-soon { background: #fff0d9; color: #7a4100; border-color: #f0a24b; }
-.badge-safe { background: #e3f4e4; color: #1b5e20; border-color: #81c784; }
-.badge-discard { background: #2b2f36; color: #ffffff; }
-.badge-action { background: #e8f0fe; color: #1a3d8f; border-color: #9db8f2; }
+.badge-use-today {
+  background: var(--badge-use-today-bg);
+  color: var(--badge-use-today-text);
+  border-color: var(--badge-use-today-border);
+}
+
+.badge-use-soon {
+  background: var(--badge-use-soon-bg);
+  color: var(--badge-use-soon-text);
+  border-color: var(--badge-use-soon-border);
+}
+
+.badge-safe {
+  background: var(--badge-safe-bg);
+  color: var(--badge-safe-text);
+  border-color: var(--badge-safe-border);
+}
+
+.badge-discard {
+  background: var(--badge-discard-bg);
+  color: var(--badge-discard-text);
+  border-color: var(--badge-discard-border);
+}
+
+.badge-action {
+  background: var(--badge-action-bg);
+  color: var(--badge-action-text);
+  border-color: var(--badge-action-border);
+}
 
 .food-card-tags {
   display: flex;
@@ -76,16 +100,17 @@
 .food-card-warnings {
   padding: 0.5rem 0.7rem;
   list-style: none;
-  background: #fff8e1;
-  border: 1px solid #ffe082;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
   border-radius: 8px;
-  color: #5d4300;
+  color: var(--warning-text);
   font-size: 0.9rem;
 }
 
 .food-card-warnings li + li {
   margin-top: 0.3rem;
 }
+
 .food-card-heading {
   display: flex;
   align-items: center;
@@ -104,6 +129,7 @@
   font-size: 1.6rem;
   line-height: 1;
 }
+
 .food-card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -116,13 +142,14 @@
   padding: 0.3rem 0.85rem;
   font-size: 0.9rem;
 }
+
 .button.button-danger {
   background: var(--surface);
-  border-color: #c62828;
-  color: #b3261e;
+  border-color: var(--tone-red);
+  color: var(--error-text);
 }
 
 .button.button-danger:hover {
-  background: #fdecea;
+  background: var(--danger-bg);
   filter: none;
 }

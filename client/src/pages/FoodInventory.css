@@ -21,9 +21,9 @@
 }
 
 .message-error {
-  background: #fdecea;
-  border-color: #f5b5ae;
-  color: #7a1c14;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
 }
 
 .button {
@@ -49,6 +49,7 @@
 .message .button {
   margin-top: 0.6rem;
 }
+
 .inventory-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -64,13 +65,15 @@
 
 .message-success {
   margin-bottom: 1rem;
-  background: #e3f4e4;
-  border-color: #81c784;
-  color: #1b5e20;
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
 }
+
 .form-slot {
   scroll-margin-top: 5rem;
 }
+
 .toolbar-actions {
   display: flex;
   flex-wrap: wrap;

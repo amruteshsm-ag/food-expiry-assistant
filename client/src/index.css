@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   --bg: #f6f7f9;
   --surface: #ffffff;
   --text: #1c2430;
@@ -6,13 +8,98 @@
   --border: #dde2e9;
   --primary: #2e7d32;
   --primary-contrast: #ffffff;
+  --link: #2e7d32;
   --radius: 10px;
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  /* Coloured edges of the cards */
+  --tone-red: #c62828;
+  --tone-orange: #ef6c00;
+  --tone-green: #2e7d32;
+  --tone-dark: #2b2f36;
+  --tone-blue: #1a56c8;
+
+  /* Message boxes */
+  --danger-bg: #fdecea;
+  --danger-border: #f5b5ae;
+  --danger-text: #7a1c14;
+  --error-text: #b3261e;
+  --warning-bg: #fff8e1;
+  --warning-border: #ffe082;
+  --warning-text: #5d4300;
+  --success-bg: #e3f4e4;
+  --success-border: #81c784;
+  --success-text: #1b5e20;
+
+  /* Badges */
+  --badge-use-today-bg: #fde7e7;
+  --badge-use-today-text: #8e1b1b;
+  --badge-use-today-border: #e57373;
+  --badge-use-soon-bg: #fff0d9;
+  --badge-use-soon-text: #7a4100;
+  --badge-use-soon-border: #f0a24b;
+  --badge-safe-bg: #e3f4e4;
+  --badge-safe-text: #1b5e20;
+  --badge-safe-border: #81c784;
+  --badge-discard-bg: #2b2f36;
+  --badge-discard-text: #ffffff;
+  --badge-discard-border: #2b2f36;
+  --badge-action-bg: #e8f0fe;
+  --badge-action-text: #1a3d8f;
+  --badge-action-border: #9db8f2;
 
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   color: var(--text);
   background: var(--bg);
+}
+
+/* The dark theme gives the same names different values. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #12161c;
+  --surface: #1b222b;
+  --text: #e8ecf1;
+  --text-muted: #a3adba;
+  --border: #323c49;
+  --primary: #2e7d32;
+  --primary-contrast: #ffffff;
+  --link: #81c784;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  --tone-red: #ef5350;
+  --tone-orange: #ffa726;
+  --tone-green: #66bb6a;
+  --tone-dark: #9aa4b2;
+  --tone-blue: #64a0ff;
+
+  --danger-bg: #3a1614;
+  --danger-border: #8e3a33;
+  --danger-text: #ffb4ab;
+  --error-text: #ff8a80;
+  --warning-bg: #33290f;
+  --warning-border: #8a6d1f;
+  --warning-text: #ffe082;
+  --success-bg: #14301a;
+  --success-border: #2e7d32;
+  --success-text: #a5d6a7;
+
+  --badge-use-today-bg: #3a1614;
+  --badge-use-today-text: #ffb4ab;
+  --badge-use-today-border: #b3453c;
+  --badge-use-soon-bg: #3a2410;
+  --badge-use-soon-text: #ffcc80;
+  --badge-use-soon-border: #b36a1f;
+  --badge-safe-bg: #14301a;
+  --badge-safe-text: #a5d6a7;
+  --badge-safe-border: #2e7d32;
+  --badge-discard-bg: #3a404a;
+  --badge-discard-text: #ffffff;
+  --badge-discard-border: #6b7483;
+  --badge-action-bg: #1c2b4d;
+  --badge-action-text: #aecbff;
+  --badge-action-border: #3d5fa8;
 }
 
 * {
@@ -26,7 +113,7 @@ body {
 }
 
 a {
-  color: var(--primary);
+  color: var(--link);
 }
 
 a:focus-visible {
@@ -108,4 +195,35 @@ a:focus-visible {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1rem 1.25rem;
+}
+.navbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--bg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }

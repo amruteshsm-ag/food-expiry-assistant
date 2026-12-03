@@ -32,8 +32,8 @@
   font-size: 0.8rem;
 }
 
-.stat-card-red { border-left-color: #c62828; }
-.stat-card-orange { border-left-color: #ef6c00; }
-.stat-card-green { border-left-color: #2e7d32; }
-.stat-card-dark { border-left-color: #2b2f36; }
-.stat-card-blue { border-left-color: #1a56c8; }
+.stat-card-red { border-left-color: var(--tone-red); }
+.stat-card-orange { border-left-color: var(--tone-orange); }
+.stat-card-green { border-left-color: var(--tone-green); }
+.stat-card-dark { border-left-color: var(--tone-dark); }
+.stat-card-blue { border-left-color: var(--tone-blue); }

@@ -8,6 +8,7 @@ const PACKAGE_STATUSES = ["Opened", "Sealed"];
 const MAX_NAME_LENGTH = 100;
 const MAX_CATEGORY_LENGTH = 50;
 const MAX_QUANTITY = 100000;
+const MAX_FRIDGE_AGE_DAYS = 30; // how far back a fridge date may be
 
 function isBlank(value) {
   return (
@@ -133,6 +134,8 @@ function validateItemInput(body, referenceDate) {
         "Fridge date must be in the format YYYY-MM-DD and must be a real date.";
     } else if (getDaysLeft(storedOn, referenceDate) > 0) {
       errors.stored_on = "Fridge date cannot be in the future.";
+    } else if (getDaysLeft(storedOn, referenceDate) < -MAX_FRIDGE_AGE_DAYS) {
+      errors.stored_on = `Fridge date cannot be more than ${MAX_FRIDGE_AGE_DAYS} days ago. Check the year. If the food really was in the fridge that long, discard it.`;
     } else {
       data.stored_on = storedOn;
     }

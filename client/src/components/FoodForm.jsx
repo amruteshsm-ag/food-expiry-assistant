@@ -51,6 +51,25 @@ function getInitialValues(item, categories) {
   };
 }
 
+const MAX_FRIDGE_AGE_DAYS = 30;
+
+function pad(number) {
+  return String(number).padStart(2, "0");
+}
+
+/** The earliest and latest dates allowed for "went into the fridge" (YYYY-MM-DD). */
+function fridgeDateRange() {
+  const today = new Date();
+  const oldest = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() - MAX_FRIDGE_AGE_DAYS
+  );
+  const toText = (date) =>
+    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return { min: toText(oldest), max: toText(today) };
+}
+
 /** Quick checks before sending. The server checks everything again. */
 function validate(values) {
   const errors = {};
@@ -65,6 +84,15 @@ function validate(values) {
   if (!values.expiry_date) errors.expiry_date = "Choose the date on the pack.";
   if (!values.storage) errors.storage = "Choose where it is stored.";
   if (!values.package_status) errors.package_status = "Choose opened or sealed.";
+
+  if (values.stored_on) {
+    const { min, max } = fridgeDateRange();
+    if (values.stored_on > max) {
+      errors.stored_on = "The fridge date cannot be in the future.";
+    } else if (values.stored_on < min) {
+      errors.stored_on = `The fridge date cannot be more than ${MAX_FRIDGE_AGE_DAYS} days ago. Check the year. If the food really was in the fridge that long, discard it.`;
+    }
+  }
 
   return errors;
 }
@@ -310,10 +338,15 @@ function FoodForm({ item = null, categories, onSaved, onCancel }) {
         <Field
           id={fieldId("stored_on")}
           label="Date it went into the fridge"
-          hint="Optional. Needed for the fridge storage check."
+          hint="Optional. Needed for the fridge storage check. Today or up to 30 days ago."
           error={errors.stored_on}
         >
-          <input type="date" {...controlProps("stored_on", { hint: true })} />
+          <input
+            type="date"
+            min={fridgeDateRange().min}
+            max={fridgeDateRange().max}
+            {...controlProps("stored_on", { hint: true })}
+          />
         </Field>
       </div>
 

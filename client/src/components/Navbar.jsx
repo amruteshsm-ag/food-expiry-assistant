@@ -5,7 +5,10 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <span className="navbar-brand">Food Expiry Assistant</span>
+        <span className="navbar-brand">
+          <span className="navbar-dot" aria-hidden="true"></span>
+          Food Expiry
+        </span>
         <div className="navbar-right">
           <nav className="navbar-links" aria-label="Main">
             <NavLink to="/" end>

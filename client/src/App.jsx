@@ -69,9 +69,13 @@ function App() {
   return (
     <BrowserRouter>
       <SkipLink />
-      <Navbar />
-      <AlertBanner />
-      <MainContent />
+      <div className="app-shell">
+        <div className="frame">
+          <Navbar />
+          <AlertBanner />
+          <MainContent />
+        </div>
+      </div>
     </BrowserRouter>
   );
 }

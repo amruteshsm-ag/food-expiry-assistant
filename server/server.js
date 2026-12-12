@@ -4,6 +4,7 @@ const cors = require("cors");
 const itemRoutes = require("./routes/itemRoutes");
 const ruleRoutes = require("./routes/ruleRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const ocrRoutes = require("./routes/ocrRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,6 +19,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/items", itemRoutes);
 app.use("/api/rules", ruleRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/ocr", ocrRoutes);
 
 // Unknown address
 app.use((req, res) => {

@@ -5,6 +5,7 @@ import AlertBanner from "./components/AlertBanner";
 import Dashboard from "./pages/Dashboard";
 import FoodInventory from "./pages/FoodInventory";
 import Settings from "./pages/Settings";
+import ScanTest from "./pages/ScanTest";
 import NotFound from "./pages/NotFound";
 
 const APP_NAME = "Food Expiry Assistant";
@@ -12,6 +13,7 @@ const TITLES = {
   "/": "Dashboard",
   "/inventory": "Inventory",
   "/settings": "Settings",
+  "/scan": "Scan test",
 };
 
 /** A link at the very top of the page that jumps past the navigation bar. */
@@ -59,6 +61,7 @@ function MainContent() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/inventory" element={<FoodInventory />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/scan" element={<ScanTest />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>

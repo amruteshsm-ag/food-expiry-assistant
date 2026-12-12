@@ -4,6 +4,9 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 // so parts like the alert banner can load their numbers again.
 export const DATA_CHANGED_EVENT = "food-data-changed";
 
+// These requests only read or ask. They change no stock, so they do not refresh the page.
+const NO_REFRESH = ["/ocr/", "/chat"];
+
 /**
  * Sends a request to the backend and returns the JSON answer.
  * Throws an Error with a readable message when something goes wrong.
@@ -32,7 +35,12 @@ async function request(path, options) {
   }
 
   // Anything other than a plain read changes data, so tell the page.
-  if (options && options.method && options.method !== "GET") {
+  const changesData =
+    options &&
+    options.method &&
+    options.method !== "GET" &&
+    !NO_REFRESH.some((prefix) => path.startsWith(prefix));
+  if (changesData) {
     window.dispatchEvent(new Event(DATA_CHANGED_EVENT));
   }
 
@@ -86,4 +94,14 @@ export function recordEvent(id, event) {
 
 export function updateRules(rules) {
   return request("/rules", jsonOptions("PUT", { rules }));
+}
+
+/** Sends the text read from a photo and gets the expiry date found in it. */
+export function parseOcrDate(text) {
+  return request("/ocr/parse-date", jsonOptions("POST", { text }));
+}
+
+/** Asks the assistant a question (used in a later step). */
+export function askAssistant(message, history) {
+  return request("/chat", jsonOptions("POST", { message, history }));
 }

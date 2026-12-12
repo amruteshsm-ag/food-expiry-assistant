@@ -2,6 +2,9 @@ import "./FoodCard.css";
 import {
   formatDate,
   daysLeftText,
+  formatMoney,
+  stockValue,
+  storageLabel,
   URGENCY_LABELS,
   ACTION_LABELS,
 } from "../utils/format";
@@ -11,9 +14,18 @@ function FoodCard({ item, onEdit, onRecord, onDelete }) {
   const { ranking } = item;
   const urgencyClass = ranking.urgency.toLowerCase().replace(/_/g, "-");
 
-  // A "Discard" action would only repeat the urgency badge, so it is not shown twice.
+  // A "Remove" action would only repeat the urgency badge, so it is not shown twice.
   const showAction = ranking.action && ranking.action !== "DISCARD";
   const hasButtons = onRecord || onEdit || onDelete;
+
+  const costValue = stockValue(item.quantity, item.unit_cost);
+  const sellingValue = stockValue(item.quantity, item.selling_price);
+  const isLoss = ranking.urgency === "DISCARD";
+  const isAtRisk = ranking.urgency !== "SAFE" && costValue !== null;
+
+  const batchParts = [];
+  if (item.batch_no) batchParts.push(`Batch ${item.batch_no}`);
+  if (item.barcode) batchParts.push(`Barcode ${item.barcode}`);
 
   return (
     <article className={`food-card food-card-${urgencyClass}`}>
@@ -33,12 +45,30 @@ function FoodCard({ item, onEdit, onRecord, onDelete }) {
         {item.category} · {item.quantity} {item.unit}
       </p>
 
+      {batchParts.length > 0 && (
+        <p className="food-card-batch">{batchParts.join(" · ")}</p>
+      )}
+
       <p>
         <strong>{daysLeftText(ranking.daysLeft)}</strong>{" "}
         <span className="food-card-meta">
-          (date on pack: {formatDate(item.expiry_date)})
+          (expiry date: {formatDate(item.expiry_date)})
         </span>
       </p>
+
+      {(costValue !== null || sellingValue !== null) && (
+        <p className="food-card-money">
+          {costValue !== null && <>Cost value {formatMoney(costValue)}</>}
+          {costValue !== null && sellingValue !== null && " · "}
+          {sellingValue !== null && <>Selling value {formatMoney(sellingValue)}</>}
+        </p>
+      )}
+
+      {isAtRisk && (
+        <p className={`food-card-risk ${isLoss ? "food-card-risk-loss" : ""}`}>
+          {isLoss ? "Loss if removed" : "At risk if unsold"}: {formatMoney(costValue)}
+        </p>
+      )}
 
       <p className="food-card-reason">{ranking.reason}</p>
 
@@ -56,9 +86,9 @@ function FoodCard({ item, onEdit, onRecord, onDelete }) {
       )}
 
       <ul className="food-card-tags">
-        <li>{item.storage}</li>
+        <li>{storageLabel(item.storage)}</li>
         <li>{item.package_status}</li>
-        {ranking.eligibleForDonation && <li>Eligible for donation</li>}
+        {ranking.eligibleForDonation && <li>Can be donated</li>}
       </ul>
 
       {ranking.warnings.length > 0 && (

@@ -7,7 +7,9 @@ const PACKAGE_STATUSES = ["Opened", "Sealed"];
 
 const MAX_NAME_LENGTH = 100;
 const MAX_CATEGORY_LENGTH = 50;
+const MAX_CODE_LENGTH = 50; // barcode and batch number
 const MAX_QUANTITY = 100000;
+const MAX_PRICE = 1000000;
 const MAX_FRIDGE_AGE_DAYS = 30; // how far back a fridge date may be
 
 function isBlank(value) {
@@ -34,6 +36,9 @@ function parseQuantity(value) {
   return NaN;
 }
 
+/** Same rules as a quantity, used for prices. A price of 0 is allowed. */
+const parsePrice = parseQuantity;
+
 /** Returns the trimmed YYYY-MM-DD text if it is a real date, otherwise null. */
 function parseDate(value) {
   if (typeof value !== "string") return null;
@@ -47,7 +52,7 @@ function parseDate(value) {
 }
 
 /**
- * Checks the body of a create or update request for a food item.
+ * Checks the body of a create or update request for a stock item (one batch).
  * referenceDate is "today" (YYYY-MM-DD or Date), passed in so tests are stable.
  * Returns { isValid, errors, data }.
  *  - errors: one message per bad field, e.g. { quantity: "..." }
@@ -122,6 +127,40 @@ function validateItemInput(body, referenceDate) {
     errors.package_status = `Package status must be one of: ${PACKAGE_STATUSES.join(", ")}.`;
   } else {
     data.package_status = packageStatus;
+  }
+
+  // barcode and batch_no (optional text)
+  for (const [field, label] of [
+    ["barcode", "Barcode"],
+    ["batch_no", "Batch number"],
+  ]) {
+    const raw = body[field];
+    if (isBlank(raw)) {
+      data[field] = null;
+    } else if (typeof raw !== "string" && typeof raw !== "number") {
+      errors[field] = `${label} must be text.`;
+    } else if (String(raw).trim().length > MAX_CODE_LENGTH) {
+      errors[field] = `${label} must be ${MAX_CODE_LENGTH} characters or fewer.`;
+    } else {
+      data[field] = String(raw).trim();
+    }
+  }
+
+  // unit_cost and selling_price (optional, price per unit)
+  for (const [field, label] of [
+    ["unit_cost", "Cost price"],
+    ["selling_price", "Selling price"],
+  ]) {
+    if (isBlank(body[field])) {
+      data[field] = null;
+    } else {
+      const price = parsePrice(body[field]);
+      if (!Number.isFinite(price) || price < 0 || price > MAX_PRICE) {
+        errors[field] = `${label} must be a number from 0 to ${MAX_PRICE}.`;
+      } else {
+        data[field] = price;
+      }
+    }
   }
 
   // stored_on (optional): the date the item went into the fridge

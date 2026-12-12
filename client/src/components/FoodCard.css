@@ -153,3 +153,29 @@
   background: var(--danger-bg);
   filter: none;
 }
+
+.food-card-batch {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.food-card-money {
+  font-size: 0.9rem;
+}
+
+.food-card-risk {
+  padding: 0.35rem 0.6rem;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: 8px;
+  color: var(--warning-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.food-card-risk-loss {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
